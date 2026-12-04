@@ -22,11 +22,15 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      # The project's lockfile is bun.lock; npm install crashes on its overrides.
       - name: Install dependencies
-        run: npm install
+        run: bun install --frozen-lockfile
 
       - name: Build static export
-        run: npm run build:static
+        run: bun run build:static
 
       # force_orphan: gh-pages holds only the latest build output, never source code or history.
       - name: Deploy to gh-pages
