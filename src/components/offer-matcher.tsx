@@ -57,7 +57,11 @@ export function OfferMatcher() {
   }
 
   return (
-    <section id="dopasowanie" className="border-y border-border bg-card/25 px-5 py-14 sm:py-20">
+    <section
+      id="dopasowanie"
+      data-static-remove
+      className="border-y border-border bg-card/25 px-5 py-14 sm:py-20"
+    >
       <div className="mx-auto max-w-3xl">
         <div className="reveal text-center">
           <p className="text-xs font-semibold uppercase text-primary">Dopasowanie z pomocą AI</p>

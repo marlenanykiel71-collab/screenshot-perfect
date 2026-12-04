@@ -9,10 +9,16 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// STATIC_EXPORT=1 (used by scripts/static-export.mjs) prerenders the home page to plain HTML.
+const staticExport = process.env["STATIC_EXPORT"] === "1";
+
 export default defineConfig({
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    ...(staticExport
+      ? { prerender: { enabled: true, crawlLinks: false }, pages: [{ path: "/" }] }
+      : {}),
   },
 });

@@ -145,6 +145,7 @@ function Index() {
           variant="gold"
           size="lg"
           className="mt-7 h-12 px-7"
+          data-scroll-to="oferta"
           onClick={() =>
             document.getElementById("oferta")?.scrollIntoView({
               behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -404,15 +405,19 @@ function Index() {
           <span>© 2026</span>
         </div>
       </footer>
-      {showBar && (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-primary/20 bg-background/95 px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl sm:hidden">
+      {
+        <div
+          data-sticky-bar
+          hidden={!showBar}
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-primary/20 bg-background/95 px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl sm:hidden"
+        >
           <Button asChild variant="gold" className="h-11 w-full">
             <a href={seriesUrl} target="_blank" rel="noopener noreferrer">
               Pełna seria {prices.series} zł <ArrowRight />
             </a>
           </Button>
         </div>
-      )}
+      }
     </main>
   );
 }

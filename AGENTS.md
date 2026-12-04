@@ -37,3 +37,6 @@ use the editor.
 - The home route is the single sales page; purchase links go to the external store rather than a local checkout.
 - Define the visual system in the global stylesheet and use shared button variants for purchase controls to keep presentation consistent.
 - Run AI offer matching in a server function through Lovable AI Gateway; never persist visitor descriptions, and resolve model selections against the shared catalog before showing prices or purchase URLs.
+- Static Web Export: `npm run build:static` (scripts/static-export.mjs) prerenders `/`, strips the React runtime and writes ./static-out with relative `./assets/` paths; the GitHub workflow force-pushes only that folder to gh-pages so the branch is FTP-ready and source-free.
+- Static export images live as optimized webp copies in static-export/images because CDN assets are not reachable from CI; refresh them whenever a src/assets pointer changes.
+- The AI matcher (`data-static-remove`) is omitted from the static export because it needs a server; static-only behaviour goes in static-export/static.js via data attributes.
