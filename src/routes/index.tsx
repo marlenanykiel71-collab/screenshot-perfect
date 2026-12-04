@@ -17,6 +17,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { OfferMatcher } from "@/components/offer-matcher";
 import { products, prices, seriesUrl } from "@/lib/products";
 import series from "@/assets/complete-series.png.asset.json";
 import avatar from "@/assets/profile-avatar.png.asset.json";
@@ -122,12 +123,12 @@ function Index() {
           className="mx-auto h-14 w-14 rounded-full border border-primary/40 object-cover shadow-gold sm:h-16 sm:w-16"
         />
         <a
-          href="https://www.tiktok.com/@glowawspokoju"
+          href="https://www.tiktok.com/@glowa.w.spokoju"
           target="_blank"
           rel="noopener noreferrer"
           className="mt-3 inline-block text-xs font-medium text-muted-foreground transition-colors hover:text-primary"
         >
-          @glowawspokoju
+          @glowa.w.spokoju
         </a>
         <p className="mt-7 text-[10px] font-semibold uppercase text-primary sm:mt-8 sm:text-xs">
           Mniej chaosu. Więcej spokoju.
@@ -145,13 +146,11 @@ function Index() {
           size="lg"
           className="mt-7 h-12 px-7"
           onClick={() =>
-            document
-              .getElementById("oferta")
-              ?.scrollIntoView({
-                behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-                  ? "instant"
-                  : "smooth",
-              })
+            document.getElementById("oferta")?.scrollIntoView({
+              behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                ? "instant"
+                : "smooth",
+            })
           }
         >
           Zobacz e-booki <ArrowDown />
@@ -193,6 +192,8 @@ function Index() {
           ))}
         </div>
       </section>
+
+      <OfferMatcher />
 
       <section className="border-y border-border bg-card/25 px-5 py-14 sm:py-20">
         <div className="mx-auto max-w-3xl">
@@ -367,12 +368,12 @@ function Index() {
         <p className="mt-3 text-xs text-muted-foreground">Mniej chaosu, więcej spokoju</p>
         <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-3 text-xs">
           <a
-            href="https://www.tiktok.com/@glowawspokoju"
+            href="https://www.tiktok.com/@glowa.w.spokoju"
             target="_blank"
             rel="noopener noreferrer"
             className="text-primary hover:underline"
           >
-            @glowawspokoju
+            @glowa.w.spokoju
           </a>
           <a
             href="https://www.naffy.io/glowawspokoju"

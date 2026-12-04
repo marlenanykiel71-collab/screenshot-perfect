@@ -36,3 +36,4 @@ use the editor.
 - Keep catalog prices, asset references and purchase destinations in a browser-safe catalog module so all offer surfaces share the same values.
 - The home route is the single sales page; purchase links go to the external store rather than a local checkout.
 - Define the visual system in the global stylesheet and use shared button variants for purchase controls to keep presentation consistent.
+- Run AI offer matching in a server function through Lovable AI Gateway; never persist visitor descriptions, and resolve model selections against the shared catalog before showing prices or purchase URLs.

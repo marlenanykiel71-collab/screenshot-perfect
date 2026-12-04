@@ -7,8 +7,24 @@ import sleep from "@/assets/sleep.png.asset.json";
 const shop = "https://www.naffy.io/glowawspokoju/";
 export const prices = { ebook: 29, audio: 49, bundle: 69, series: 149, separate: 345 };
 export const seriesUrl = shop + "glowa-w-spokoju-pelna-seria-5-e-bookow-5-audiobookow-sy4";
-export const products = [
+
+export const productIds = ["morning", "dopamine", "stoicism", "focus", "sleep"] as const;
+export type ProductId = (typeof productIds)[number];
+
+type Product = {
+  id: ProductId;
+  title: string;
+  theme: string;
+  image: string;
+  description: string;
+  ebook: string;
+  audio: string;
+  bundle: string;
+};
+
+export const products: Product[] = [
   {
+    id: "morning",
     title: "Poranna rutyna",
     theme: "PORANEK",
     image: morning.url,
@@ -19,6 +35,7 @@ export const products = [
     bundle: shop + "pakiet-poranna-rutyna-e-book-audiobook-gfi",
   },
   {
+    id: "dopamine",
     title: "Dopamina pod kontrolą",
     theme: "TELEFON",
     image: dopamine.url,
@@ -31,6 +48,7 @@ export const products = [
     bundle: shop + "pakiet-dopamina-pod-kontrola-e-book-audiobook-liw",
   },
   {
+    id: "stoicism",
     title: "Stoicyzm w praktyce",
     theme: "SPOKÓJ",
     image: stoicism.url,
@@ -41,6 +59,7 @@ export const products = [
     bundle: shop + "pakiet-stoicyzm-w-praktyce-e-book-audiobook-igz",
   },
   {
+    id: "focus",
     title: "Głęboka praca",
     theme: "SKUPIENIE",
     image: focus.url,
@@ -51,6 +70,7 @@ export const products = [
     bundle: shop + "pakiet-gleboka-praca-e-book-audiobook-vhn",
   },
   {
+    id: "sleep",
     title: "Sen, który regeneruje",
     theme: "SEN",
     image: sleep.url,
