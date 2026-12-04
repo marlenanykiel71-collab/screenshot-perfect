@@ -19,6 +19,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { products, prices, seriesUrl } from "@/lib/products";
 import series from "@/assets/complete-series.png.asset.json";
+import avatar from "@/assets/profile-avatar.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -115,12 +116,11 @@ function Index() {
             />
           ))}
         </div>
-        <div
-          className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-primary/40 bg-accent text-lg font-extrabold text-primary shadow-gold sm:h-16 sm:w-16"
-          aria-label="Głowa w spokoju"
-        >
-          gs.
-        </div>
+        <img
+          src={avatar.url}
+          alt="Głowa w spokoju — aureola nad postacią"
+          className="mx-auto h-14 w-14 rounded-full border border-primary/40 object-cover shadow-gold sm:h-16 sm:w-16"
+        />
         <a
           href="https://www.tiktok.com/@glowawspokoju"
           target="_blank"
