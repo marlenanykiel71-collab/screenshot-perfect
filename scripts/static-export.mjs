@@ -14,9 +14,13 @@ import { join } from "node:path";
 
 const OUT = "static-out";
 const SRC = "static-export";
-const CLIENT = "dist/client";
 
 execSync("vite build", { stdio: "inherit", env: { ...process.env, STATIC_EXPORT: "1" } });
+
+// Inside Lovable the client build lands in dist/client; elsewhere (e.g. GitHub Actions) nitro
+// writes it to .output/public. Use whichever holds the prerendered page.
+const CLIENT = ["dist/client", ".output/public", "dist/public", "dist"].find((dir) => existsSync(join(dir, "index.html")));
+if (!CLIENT) throw new Error("Prerendered index.html not found in dist/client or .output/public");
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(join(OUT, "assets"), { recursive: true });
