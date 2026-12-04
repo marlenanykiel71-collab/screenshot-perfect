@@ -9,6 +9,9 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
+        gold: "bg-primary text-primary-foreground font-bold shadow-gold hover:bg-primary/90 rounded-xl",
+        purchase:
+          "border border-input bg-secondary/40 text-foreground hover:bg-secondary rounded-xl",
         default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:
